@@ -9,12 +9,6 @@ import {
   Avatar,
   Chip,
   Button,
-  List,
-  ListItem,
-  ListItemText,
-  ListItemAvatar,
-  Divider,
-  IconButton,
   TextField,
   InputAdornment,
   FormControl,
@@ -30,11 +24,9 @@ import {
   LocationOn as LocationIcon,
   Phone as PhoneIcon,
   Email as EmailIcon,
-  CheckCircle as AvailableIcon,
-  Cancel as UnavailableIcon,
   Add as AddIcon,
   Search as SearchIcon,
-  FilterList as FilterIcon,
+  Info as InfoIcon,
 } from '@mui/icons-material';
 
 export default function Rescuers() {
@@ -45,7 +37,6 @@ export default function Rescuers() {
   const [statusFilter, setStatusFilter] = useState('all');
 
   useEffect(() => {
-    // Mock data - replace with actual API calls
     setTimeout(() => {
       setRescuers([
         {
@@ -136,52 +127,128 @@ export default function Rescuers() {
 
   const availableCount = rescuers.filter(r => r.status === 'available').length;
   const onDutyCount = rescuers.filter(r => r.status === 'on-duty').length;
+  const offDutyCount = rescuers.filter(r => r.status === 'off-duty').length;
 
   return (
-    <Box>
-      <Typography variant="h4" gutterBottom sx={{ fontWeight: 'bold' }}>
-        Rescue Team Management
-      </Typography>
+    <Box sx={{ maxWidth: '1800px', mx: 'auto', px: 4 }}>
+      {/* Header */}
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 4, flexWrap: 'wrap', gap: 2 }}>
+        <Typography variant="h4" sx={{ fontWeight: 'bold', fontSize: '2.5rem' }}>
+          Rescue Team Management
+        </Typography>
+        <Chip 
+          label={`${availableCount} Available`}
+          color="success"
+          sx={{ fontSize: '1.1rem', py: 2, px: 2 }}
+        />
+      </Box>
 
-      {/* Stats Cards */}
-      <Grid container spacing={3} mb={4}>
+      {/* Stats Cards - Matching alert width */}
+      <Grid container spacing={4} sx={{ mb: 5 }}>
         <Grid item xs={12} sm={6} md={3}>
-          <Card>
-            <CardContent>
-              <Typography color="text.secondary" gutterBottom>Total Rescuers</Typography>
-              <Typography variant="h3">{rescuers.length}</Typography>
+          <Card sx={{ borderRadius: 3, width: '100%' }}>
+            <CardContent sx={{ p: 4 }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 3 }}>
+                <Avatar sx={{ bgcolor: '#1976d2', width: 80, height: 80 }}>
+                  <PersonIcon sx={{ fontSize: 40 }} />
+                </Avatar>
+                <Box>
+                  <Typography color="text.secondary" variant="h6" sx={{ fontSize: '1.2rem', mb: 1 }}>
+                    Total Rescuers
+                  </Typography>
+                  <Typography variant="h1" sx={{ 
+                    fontWeight: 600, 
+                    fontSize: '4rem',
+                    lineHeight: 1,
+                    color: '#1976d2'
+                  }}>
+                    {rescuers.length}
+                  </Typography>
+                </Box>
+              </Box>
             </CardContent>
           </Card>
         </Grid>
+
         <Grid item xs={12} sm={6} md={3}>
-          <Card sx={{ borderLeft: '4px solid #2ecc71' }}>
-            <CardContent>
-              <Typography color="text.secondary" gutterBottom>Available</Typography>
-              <Typography variant="h3" sx={{ color: '#2ecc71' }}>{availableCount}</Typography>
+          <Card sx={{ borderRadius: 3, width: '100%' }}>
+            <CardContent sx={{ p: 4 }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 3 }}>
+                <Avatar sx={{ bgcolor: '#2ecc71', width: 80, height: 80 }}>
+                  <PersonIcon sx={{ fontSize: 40 }} />
+                </Avatar>
+                <Box>
+                  <Typography color="text.secondary" variant="h6" sx={{ fontSize: '1.2rem', mb: 1 }}>
+                    Available
+                  </Typography>
+                  <Typography variant="h1" sx={{ 
+                    fontWeight: 600, 
+                    fontSize: '4rem',
+                    lineHeight: 1,
+                    color: '#2ecc71'
+                  }}>
+                    {availableCount}
+                  </Typography>
+                </Box>
+              </Box>
             </CardContent>
           </Card>
         </Grid>
+
         <Grid item xs={12} sm={6} md={3}>
-          <Card sx={{ borderLeft: '4px solid #f39c12' }}>
-            <CardContent>
-              <Typography color="text.secondary" gutterBottom>On Duty</Typography>
-              <Typography variant="h3" sx={{ color: '#f39c12' }}>{onDutyCount}</Typography>
+          <Card sx={{ borderRadius: 3, width: '100%' }}>
+            <CardContent sx={{ p: 4 }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 3 }}>
+                <Avatar sx={{ bgcolor: '#f39c12', width: 80, height: 80 }}>
+                  <RescuerIcon sx={{ fontSize: 40 }} />
+                </Avatar>
+                <Box>
+                  <Typography color="text.secondary" variant="h6" sx={{ fontSize: '1.2rem', mb: 1 }}>
+                    On Duty
+                  </Typography>
+                  <Typography variant="h1" sx={{ 
+                    fontWeight: 600, 
+                    fontSize: '4rem',
+                    lineHeight: 1,
+                    color: '#f39c12'
+                  }}>
+                    {onDutyCount}
+                  </Typography>
+                </Box>
+              </Box>
             </CardContent>
           </Card>
         </Grid>
+
         <Grid item xs={12} sm={6} md={3}>
-          <Card>
-            <CardContent>
-              <Typography color="text.secondary" gutterBottom>Teams</Typography>
-              <Typography variant="h3">3</Typography>
+          <Card sx={{ borderRadius: 3, width: '100%' }}>
+            <CardContent sx={{ p: 4 }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 3 }}>
+                <Avatar sx={{ bgcolor: '#e74c3c', width: 80, height: 80 }}>
+                  <PersonIcon sx={{ fontSize: 40 }} />
+                </Avatar>
+                <Box>
+                  <Typography color="text.secondary" variant="h6" sx={{ fontSize: '1.2rem', mb: 1 }}>
+                    Off Duty
+                  </Typography>
+                  <Typography variant="h1" sx={{ 
+                    fontWeight: 600, 
+                    fontSize: '4rem',
+                    lineHeight: 1,
+                    color: '#e74c3c'
+                  }}>
+                    {offDutyCount}
+                  </Typography>
+                </Box>
+              </Box>
             </CardContent>
           </Card>
         </Grid>
       </Grid>
 
-      {/* Filters */}
-      <Paper sx={{ p: 2, mb: 3 }}>
-        <Grid container spacing={2} alignItems="center">
+      {/* Filters - Full width */}
+      <Paper sx={{ p: 4, mb: 4, borderRadius: 3, width: '100%' }}>
+        <Grid container spacing={3} alignItems="center">
           <Grid item xs={12} md={4}>
             <TextField
               fullWidth
@@ -191,39 +258,42 @@ export default function Rescuers() {
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <SearchIcon />
+                    <SearchIcon sx={{ fontSize: 28 }} />
                   </InputAdornment>
                 ),
+                sx: { py: 1.5, fontSize: '1.2rem' }
               }}
             />
           </Grid>
           <Grid item xs={12} md={3}>
             <FormControl fullWidth>
-              <InputLabel>Team</InputLabel>
+              <InputLabel sx={{ fontSize: '1.2rem' }}>Team</InputLabel>
               <Select
                 value={teamFilter}
                 label="Team"
                 onChange={(e) => setTeamFilter(e.target.value)}
+                sx={{ fontSize: '1.2rem' }}
               >
-                <MenuItem value="all">All Teams</MenuItem>
-                <MenuItem value="Search & Rescue">Search & Rescue</MenuItem>
-                <MenuItem value="Medical">Medical</MenuItem>
-                <MenuItem value="Fire">Fire</MenuItem>
+                <MenuItem value="all" sx={{ fontSize: '1.2rem', py: 1.5 }}>All Teams</MenuItem>
+                <MenuItem value="Search & Rescue" sx={{ fontSize: '1.2rem', py: 1.5 }}>Search & Rescue</MenuItem>
+                <MenuItem value="Medical" sx={{ fontSize: '1.2rem', py: 1.5 }}>Medical</MenuItem>
+                <MenuItem value="Fire" sx={{ fontSize: '1.2rem', py: 1.5 }}>Fire</MenuItem>
               </Select>
             </FormControl>
           </Grid>
           <Grid item xs={12} md={3}>
             <FormControl fullWidth>
-              <InputLabel>Status</InputLabel>
+              <InputLabel sx={{ fontSize: '1.2rem' }}>Status</InputLabel>
               <Select
                 value={statusFilter}
                 label="Status"
                 onChange={(e) => setStatusFilter(e.target.value)}
+                sx={{ fontSize: '1.2rem' }}
               >
-                <MenuItem value="all">All Status</MenuItem>
-                <MenuItem value="available">Available</MenuItem>
-                <MenuItem value="on-duty">On Duty</MenuItem>
-                <MenuItem value="off-duty">Off Duty</MenuItem>
+                <MenuItem value="all" sx={{ fontSize: '1.2rem', py: 1.5 }}>All Status</MenuItem>
+                <MenuItem value="available" sx={{ fontSize: '1.2rem', py: 1.5 }}>Available</MenuItem>
+                <MenuItem value="on-duty" sx={{ fontSize: '1.2rem', py: 1.5 }}>On Duty</MenuItem>
+                <MenuItem value="off-duty" sx={{ fontSize: '1.2rem', py: 1.5 }}>Off Duty</MenuItem>
               </Select>
             </FormControl>
           </Grid>
@@ -231,7 +301,8 @@ export default function Rescuers() {
             <Button
               fullWidth
               variant="contained"
-              startIcon={<AddIcon />}
+              startIcon={<AddIcon sx={{ fontSize: 28 }} />}
+              sx={{ py: 2, fontSize: '1.2rem', borderRadius: 2 }}
             >
               Add Rescuer
             </Button>
@@ -239,89 +310,150 @@ export default function Rescuers() {
         </Grid>
       </Paper>
 
-      {loading && <LinearProgress sx={{ mb: 2 }} />}
+      {loading && <LinearProgress sx={{ mb: 3, height: 8, borderRadius: 4 }} />}
 
-      {/* Rescuers List */}
+      {/* Rescuers Cards - Full width matching alert banner */}
       <Grid container spacing={3}>
         {filteredRescuers.map((rescuer) => (
-          <Grid item xs={12} md={6} key={rescuer.id}>
+          <Grid item xs={12} key={rescuer.id} sx={{ width: '100%' }}>
             <Card sx={{ 
-              transition: 'transform 0.2s',
-              '&:hover': { transform: 'translateY(-4px)', boxShadow: 4 }
+              borderRadius: 3,
+              width: '100%',
+              borderLeft: '8px solid',
+              borderLeftColor: rescuer.status === 'available' ? '#2ecc71' :
+                             rescuer.status === 'on-duty' ? '#f39c12' : '#e74c3c',
+              transition: 'transform 0.2s, box-shadow 0.2s',
+              '&:hover': { 
+                transform: 'translateY(-2px)', 
+                boxShadow: 6 
+              }
             }}>
-              <CardContent>
-                <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 2 }}>
-                  <Avatar sx={{ width: 64, height: 64, bgcolor: `${getStatusColor(rescuer.status)}.light` }}>
-                    <PersonIcon sx={{ fontSize: 32 }} />
+              <CardContent sx={{ p: 4 }}>
+                <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 3 }}>
+                  {/* Avatar */}
+                  <Avatar sx={{ 
+                    width: 80, 
+                    height: 80, 
+                    bgcolor: `${getStatusColor(rescuer.status)}.light`,
+                  }}>
+                    <PersonIcon sx={{ fontSize: 40 }} />
                   </Avatar>
                   
-                  <Box sx={{ flexGrow: 1 }}>
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1 }}>
-                      <Typography variant="h6">{rescuer.name}</Typography>
+                  {/* Content */}
+                  <Box sx={{ flex: 1 }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 2, flexWrap: 'wrap' }}>
+                      <Typography variant="h5" sx={{ fontWeight: 600, fontSize: '1.8rem' }}>
+                        {rescuer.name}
+                      </Typography>
                       <Chip
                         label={rescuer.status}
-                        size="small"
                         color={getStatusColor(rescuer.status)}
+                        size="medium"
+                        sx={{ fontSize: '1rem', py: 1.5 }}
                       />
                     </Box>
 
-                    <Typography variant="body2" color="text.secondary" gutterBottom>
+                    <Typography variant="h6" color="text.secondary" sx={{ fontSize: '1.2rem', mb: 3 }}>
                       {rescuer.team}
                     </Typography>
 
-                    <Grid container spacing={1} sx={{ mt: 1 }}>
-                      <Grid item xs={12}>
-                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                          <LocationIcon fontSize="small" color="action" />
-                          <Typography variant="body2">{rescuer.location}</Typography>
+                    <Grid container spacing={3} sx={{ mb: 3 }}>
+                      <Grid item xs={12} md={6} lg={3}>
+                        <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 2 }}>
+                          <LocationIcon sx={{ fontSize: 24, color: 'text.secondary', mt: 0.5 }} />
+                          <Box>
+                            <Typography variant="body2" color="text.secondary" sx={{ fontSize: '0.9rem' }}>
+                              Location
+                            </Typography>
+                            <Typography variant="h6" sx={{ fontSize: '1.2rem', fontWeight: 500 }}>
+                              {rescuer.location}
+                            </Typography>
+                          </Box>
                         </Box>
                       </Grid>
-                      <Grid item xs={12}>
-                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                          <PhoneIcon fontSize="small" color="action" />
-                          <Typography variant="body2">{rescuer.phone}</Typography>
+
+                      <Grid item xs={12} md={6} lg={3}>
+                        <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 2 }}>
+                          <PhoneIcon sx={{ fontSize: 24, color: 'text.secondary', mt: 0.5 }} />
+                          <Box>
+                            <Typography variant="body2" color="text.secondary" sx={{ fontSize: '0.9rem' }}>
+                              Phone
+                            </Typography>
+                            <Typography variant="h6" sx={{ fontSize: '1.2rem', fontWeight: 500 }}>
+                              {rescuer.phone}
+                            </Typography>
+                          </Box>
                         </Box>
                       </Grid>
-                      <Grid item xs={12}>
-                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                          <EmailIcon fontSize="small" color="action" />
-                          <Typography variant="body2">{rescuer.email}</Typography>
+
+                      <Grid item xs={12} md={6} lg={3}>
+                        <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 2 }}>
+                          <EmailIcon sx={{ fontSize: 24, color: 'text.secondary', mt: 0.5 }} />
+                          <Box>
+                            <Typography variant="body2" color="text.secondary" sx={{ fontSize: '0.9rem' }}>
+                              Email
+                            </Typography>
+                            <Typography variant="h6" sx={{ fontSize: '1.2rem', fontWeight: 500, wordBreak: 'break-all' }}>
+                              {rescuer.email}
+                            </Typography>
+                          </Box>
+                        </Box>
+                      </Grid>
+
+                      <Grid item xs={12} md={6} lg={3}>
+                        <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 2 }}>
+                          <RescuerIcon sx={{ fontSize: 24, color: 'text.secondary', mt: 0.5 }} />
+                          <Box>
+                            <Typography variant="body2" color="text.secondary" sx={{ fontSize: '0.9rem' }}>
+                              Last Active
+                            </Typography>
+                            <Typography variant="h6" sx={{ fontSize: '1.2rem', fontWeight: 500 }}>
+                              {new Date(rescuer.lastActive).toLocaleTimeString()}
+                            </Typography>
+                          </Box>
                         </Box>
                       </Grid>
                     </Grid>
 
-                    <Box sx={{ mt: 2 }}>
-                      <Typography variant="caption" color="text.secondary">
-                        Skills:
-                      </Typography>
-                      <Box sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap', mt: 0.5 }}>
-                        {rescuer.skills.map((skill, index) => (
-                          <Chip
-                            key={index}
-                            label={skill}
-                            size="small"
-                            variant="outlined"
-                          />
-                        ))}
-                      </Box>
+                    <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mb: 2 }}>
+                      {rescuer.skills.map((skill, index) => (
+                        <Chip
+                          key={index}
+                          label={skill}
+                          size="small"
+                          variant="outlined"
+                          sx={{ fontSize: '0.9rem', py: 1 }}
+                        />
+                      ))}
                     </Box>
 
                     {rescuer.currentAssignment && (
-                      <Alert severity="info" sx={{ mt: 2 }} icon={<RescuerIcon />}>
-                        Currently assigned to: {rescuer.currentAssignment}
+                      <Alert 
+                        severity="info" 
+                        icon={<InfoIcon />}
+                        sx={{ 
+                          mt: 2,
+                          '& .MuiAlert-message': { fontSize: '1rem' }
+                        }}
+                      >
+                        Currently assigned to: <strong>{rescuer.currentAssignment}</strong>
                       </Alert>
                     )}
+                  </Box>
 
-                    <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 1, mt: 2 }}>
-                      <Button size="small" variant="outlined">
-                        View Details
-                      </Button>
-                      {rescuer.status === 'available' && (
-                        <Button size="small" variant="contained" color="success">
-                          Assign to Emergency
-                        </Button>
-                      )}
-                    </Box>
+                  {/* Action Button */}
+                  <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                    <Button 
+                      variant="outlined" 
+                      sx={{ 
+                        minWidth: 120,
+                        py: 1.5,
+                        fontSize: '1rem',
+                        borderRadius: 2
+                      }}
+                    >
+                      View Details
+                    </Button>
                   </Box>
                 </Box>
               </CardContent>
@@ -329,6 +461,19 @@ export default function Rescuers() {
           </Grid>
         ))}
       </Grid>
+
+      {/* Empty State */}
+      {filteredRescuers.length === 0 && !loading && (
+        <Paper sx={{ p: 8, textAlign: 'center', borderRadius: 3, width: '100%' }}>
+          <PersonIcon sx={{ fontSize: 80, color: 'text.secondary', mb: 3 }} />
+          <Typography variant="h3" color="text.secondary" gutterBottom sx={{ fontSize: '2rem' }}>
+            No rescuers found
+          </Typography>
+          <Typography variant="h6" color="text.secondary" sx={{ fontSize: '1.2rem' }}>
+            Try adjusting your search or filter criteria
+          </Typography>
+        </Paper>
+      )}
     </Box>
   );
 }

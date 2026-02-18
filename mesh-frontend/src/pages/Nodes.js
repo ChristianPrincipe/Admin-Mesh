@@ -11,16 +11,22 @@ import {
     InputAdornment,
     IconButton,
     Tooltip,
-    Alert
+    Alert,
+    Avatar,
+    Button
 } from "@mui/material";
 import {
     Search as SearchIcon,
     Refresh as RefreshIcon,
-    Info as InfoIcon
+    Info as InfoIcon,
+    Router as RouterIcon,
+    Battery20 as BatteryLowIcon,
+    Warning as WarningIcon,
+    CheckCircle as OnlineIcon,
+    OfflineBolt as OfflineIcon
 } from "@mui/icons-material";
-import NodeTable from "../components/NodeTable"; // IMPORT YOUR NODE TABLE
+import NodeTable from "../components/NodeTable";
 
-// Sample nodes data for the table
 const sampleNodes = [
     { 
         id: 1, 
@@ -96,7 +102,6 @@ export default function Nodes() {
         node.status.toLowerCase().includes(searchTerm.toLowerCase())
     );
 
-    // Calculate statistics
     const stats = {
         total: nodes.length,
         online: nodes.filter(n => n.status === 'online').length,
@@ -106,66 +111,145 @@ export default function Nodes() {
     };
 
     return (
-        <Box>
-            {/* Header */}
-            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
-                <Typography variant="h4" sx={{ fontWeight: 'bold' }}>
+        <Box sx={{ maxWidth: '1800px', mx: 'auto', px: 4 }}>
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 4, flexWrap: 'wrap', gap: 2 }}>
+                <Typography variant="h4" sx={{ fontWeight: 'bold', fontSize: '2.5rem' }}>
                     Mesh Network Nodes
                 </Typography>
-                <Box sx={{ display: 'flex', gap: 2 }}>
+                <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
                     <TextField
                         placeholder="Search nodes..."
-                        size="small"
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                         InputProps={{
                             startAdornment: (
                                 <InputAdornment position="start">
-                                    <SearchIcon />
+                                    <SearchIcon sx={{ fontSize: 28 }} />
                                 </InputAdornment>
                             ),
+                            sx: { py: 1.5, fontSize: '1.2rem' }
                         }}
-                        sx={{ width: 300 }}
+                        sx={{ width: 350 }}
                     />
                     <Tooltip title="Refresh">
-                        <IconButton>
-                            <RefreshIcon />
+                        <IconButton sx={{ width: 52, height: 52, bgcolor: 'action.hover' }}>
+                            <RefreshIcon sx={{ fontSize: 26 }} />
                         </IconButton>
                     </Tooltip>
                 </Box>
             </Box>
 
-            {/* Stats Cards */}
-            <Grid container spacing={2} sx={{ mb: 4 }}>
-                <Grid item xs={6} sm={3}>
-                    <Paper sx={{ p: 2, textAlign: 'center', bgcolor: '#1976d2', color: 'white' }}>
-                        <Typography variant="h5">{stats.total}</Typography>
-                        <Typography variant="caption">Total Nodes</Typography>
-                    </Paper>
+            {stats.emergency > 0 && (
+                <Alert 
+                    severity="error"
+                    icon={<WarningIcon sx={{ fontSize: 32 }} />}
+                    sx={{ mb: 4, py: 2, fontSize: '1.2rem', borderRadius: 3, width: '100%' }}
+                    action={
+                        <Button color="inherit" size="large" sx={{ fontSize: '1.1rem', py: 1 }}>
+                            View All
+                        </Button>
+                    }
+                >
+                    {stats.emergency} Node(s) in Emergency Status!
+                </Alert>
+            )}
+
+            <Grid container spacing={4} sx={{ mb: 5 }}>
+                <Grid item xs={12} sm={6} md={3}>
+                    <Card sx={{ borderRadius: 3, width: '100%' }}>
+                        <CardContent sx={{ p: 4 }}>
+                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 3 }}>
+                                <Avatar sx={{ bgcolor: '#1976d2', width: 80, height: 80 }}>
+                                    <RouterIcon sx={{ fontSize: 40 }} />
+                                </Avatar>
+                                <Box>
+                                    <Typography color="text.secondary" variant="h6" sx={{ fontSize: '1.2rem', mb: 1 }}>
+                                        Total Nodes
+                                    </Typography>
+                                    <Typography variant="h1" sx={{ fontWeight: 600, fontSize: '4rem', lineHeight: 1, color: '#1976d2' }}>
+                                        {stats.total}
+                                    </Typography>
+                                </Box>
+                            </Box>
+                        </CardContent>
+                    </Card>
                 </Grid>
-                <Grid item xs={6} sm={3}>
-                    <Paper sx={{ p: 2, textAlign: 'center', bgcolor: '#2ecc71', color: 'white' }}>
-                        <Typography variant="h5">{stats.online}</Typography>
-                        <Typography variant="caption">Online</Typography>
-                    </Paper>
+
+                <Grid item xs={12} sm={6} md={3}>
+                    <Card sx={{ borderRadius: 3, width: '100%' }}>
+                        <CardContent sx={{ p: 4 }}>
+                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 3 }}>
+                                <Avatar sx={{ bgcolor: '#2ecc71', width: 80, height: 80 }}>
+                                    <OnlineIcon sx={{ fontSize: 40 }} />
+                                </Avatar>
+                                <Box>
+                                    <Typography color="text.secondary" variant="h6" sx={{ fontSize: '1.2rem', mb: 1 }}>
+                                        Online
+                                    </Typography>
+                                    <Typography variant="h1" sx={{ fontWeight: 600, fontSize: '4rem', lineHeight: 1, color: '#2ecc71' }}>
+                                        {stats.online}
+                                    </Typography>
+                                </Box>
+                            </Box>
+                        </CardContent>
+                    </Card>
                 </Grid>
-                <Grid item xs={6} sm={3}>
-                    <Paper sx={{ p: 2, textAlign: 'center', bgcolor: '#e74c3c', color: 'white' }}>
-                        <Typography variant="h5">{stats.emergency}</Typography>
-                        <Typography variant="caption">Emergency</Typography>
-                    </Paper>
+
+                <Grid item xs={12} sm={6} md={3}>
+                    <Card sx={{ borderRadius: 3, width: '100%' }}>
+                        <CardContent sx={{ p: 4 }}>
+                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 3 }}>
+                                <Avatar sx={{ bgcolor: '#e74c3c', width: 80, height: 80 }}>
+                                    <WarningIcon sx={{ fontSize: 40 }} />
+                                </Avatar>
+                                <Box>
+                                    <Typography color="text.secondary" variant="h6" sx={{ fontSize: '1.2rem', mb: 1 }}>
+                                        Emergency
+                                    </Typography>
+                                    <Typography variant="h1" sx={{ fontWeight: 600, fontSize: '4rem', lineHeight: 1, color: '#e74c3c' }}>
+                                        {stats.emergency}
+                                    </Typography>
+                                </Box>
+                            </Box>
+                        </CardContent>
+                    </Card>
                 </Grid>
-                <Grid item xs={6} sm={3}>
-                    <Paper sx={{ p: 2, textAlign: 'center', bgcolor: '#f39c12', color: 'white' }}>
-                        <Typography variant="h5">{stats.lowBattery}</Typography>
-                        <Typography variant="caption">Low Battery</Typography>
-                    </Paper>
+
+                <Grid item xs={12} sm={6} md={3}>
+                    <Card sx={{ borderRadius: 3, width: '100%' }}>
+                        <CardContent sx={{ p: 4 }}>
+                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 3 }}>
+                                <Avatar sx={{ bgcolor: '#f39c12', width: 80, height: 80 }}>
+                                    <BatteryLowIcon sx={{ fontSize: 40 }} />
+                                </Avatar>
+                                <Box>
+                                    <Typography color="text.secondary" variant="h6" sx={{ fontSize: '1.2rem', mb: 1 }}>
+                                        Low Battery
+                                    </Typography>
+                                    <Typography variant="h1" sx={{ fontWeight: 600, fontSize: '4rem', lineHeight: 1, color: '#f39c12' }}>
+                                        {stats.lowBattery}
+                                    </Typography>
+                                </Box>
+                            </Box>
+                        </CardContent>
+                    </Card>
                 </Grid>
             </Grid>
 
-            {/* Node Table - USING YOUR COMPONENT */}
-            <Card>
-                <CardContent>
+            <Card sx={{ borderRadius: 3, width: '100%', boxShadow: 3, mb: 3 }}>
+                <CardContent sx={{ p: 4 }}>
+                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
+                        <Typography variant="h5" sx={{ fontWeight: 600, fontSize: '1.8rem' }}>
+                            Node List
+                        </Typography>
+                        <Chip 
+                            icon={<InfoIcon sx={{ fontSize: 20 }} />}
+                            label="Live Data" 
+                            color="success"
+                            sx={{ fontSize: '1rem', py: 1.5 }}
+                        />
+                    </Box>
+                    
                     <NodeTable 
                         nodes={filteredNodes}
                         showEmergencyStatus={true}
@@ -178,20 +262,24 @@ export default function Nodes() {
                         }}
                     />
 
-                    <Box sx={{ mt: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <Typography variant="body2" color="text.secondary">
+                    <Box sx={{ mt: 3, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 2 }}>
+                        <Typography variant="body1" color="text.secondary" sx={{ fontSize: '1.1rem' }}>
                             Showing {filteredNodes.length} of {nodes.length} nodes
                         </Typography>
-                        <Chip 
-                            icon={<InfoIcon />}
-                            label="Sample Data Only" 
-                            variant="outlined"
-                            color="warning"
-                            size="small"
-                        />
+                        <Box sx={{ display: 'flex', gap: 1 }}>
+                            <Chip icon={<OnlineIcon sx={{ fontSize: 16 }} />} label={`${stats.online} Online`} size="small" color="success" variant="outlined" />
+                            <Chip icon={<OfflineIcon sx={{ fontSize: 16 }} />} label={`${stats.offline} Offline`} size="small" variant="outlined" />
+                        </Box>
                     </Box>
                 </CardContent>
             </Card>
+
+            <Paper sx={{ p: 2, bgcolor: '#fff3e0', borderRadius: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1 }}>
+                <InfoIcon sx={{ fontSize: 20, color: 'warning.main' }} />
+                <Typography variant="body2" color="text.secondary">
+                    Using sample data for prototype demonstration
+                </Typography>
+            </Paper>
         </Box>
     );
 }

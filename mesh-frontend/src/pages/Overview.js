@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
     Grid,
     Card,
@@ -8,26 +8,15 @@ import {
     Button,
     Alert,
     Box,
-    Chip,
-    Avatar,
-    List,
-    ListItem,
-    ListItemText,
-    ListItemAvatar,
-    Divider
+    Avatar
 } from "@mui/material";
 import {
     Emergency as EmergencyIcon,
     Assignment as AssignmentIcon,
     Wifi as WifiIcon,
-    Battery20 as BatteryLowIcon,
-    BatteryFull as BatteryFullIcon,
-    Message as MessageIcon,
-    Warning as WarningIcon,
-    LocationOn as LocationIcon,
-    People as PeopleIcon
+    Info as InfoIcon
 } from "@mui/icons-material";
-import NodeMap from "../components/NodeMap"; // IMPORT YOUR NODE MAP
+import NodeMap from "../components/NodeMap";
 import Messages from './Messages';
 
 // Sample nodes data for the map
@@ -81,8 +70,6 @@ const sampleNodes = [
 ];
 
 export default function Overview() {
-    const [offlineMode] = useState(false);
-    
     // Calculate stats
     const stats = {
         activeEmergencies: sampleNodes.filter(n => n.status === 'emergency' || n.has_distress_signal).length,
@@ -93,15 +80,34 @@ export default function Overview() {
     };
 
     return (
-        <Box>
+        
+
+        <Box sx={{ maxWidth: '1800px', mx: 'auto', px: 4 }}>
+
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 4, flexWrap: 'wrap', gap: 2 }}>
+                    <Typography variant="h4" sx={{ fontWeight: 'bold', fontSize: '2.5rem' }}>
+                    Emergency Management
+                    </Typography>
+                    
+                </Box>
+
             {/* Emergency Alert */}
             {stats.activeEmergencies > 0 && (
                 <Alert 
                     severity="error" 
-                    icon={<EmergencyIcon />}
-                    sx={{ mb: 3 }}
+                    icon={<EmergencyIcon sx={{ fontSize: 32 }} />}
+                    sx={{ 
+                        mb: 4, 
+                        py: 2,
+                        fontSize: '1.2rem',
+                        borderRadius: 3,
+                        width: '100%',
+                        '& .MuiAlert-icon': {
+                            fontSize: '2rem'
+                        }
+                    }}
                     action={
-                        <Button color="inherit" size="small">
+                        <Button color="inherit" size="large" sx={{ fontSize: '1.1rem', py: 1 }}>
                             View All
                         </Button>
                     }
@@ -111,59 +117,131 @@ export default function Overview() {
             )}
 
             {/* Summary Cards */}
-            <Grid container spacing={3} sx={{ mb: 4 }}>
+            <Grid container spacing={4} sx={{ mb: 5 }}>
                 <Grid item xs={12} sm={6} md={3}>
-                    <Card sx={{ borderLeft: '4px solid #e74c3c' }}>
-                        <CardContent>
-                            <Typography color="text.secondary" gutterBottom>Emergencies</Typography>
-                            <Typography variant="h4" sx={{ fontWeight: 'bold', color: '#e74c3c' }}>
-                                {stats.activeEmergencies}
-                            </Typography>
+                    <Card sx={{ borderRadius: 3, width: '100%' }}>
+                        <CardContent sx={{ p: 4 }}>
+                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 3 }}>
+                                <Avatar sx={{ bgcolor: '#e74c3c', width: 80, height: 80 }}>
+                                    <EmergencyIcon sx={{ fontSize: 40 }} />
+                                </Avatar>
+                                <Box>
+                                    <Typography color="text.secondary" variant="h6" sx={{ fontSize: '1.2rem', mb: 1 }}>
+                                        Emergencies
+                                    </Typography>
+                                    <Typography variant="h1" sx={{ 
+                                        fontWeight: 600, 
+                                        fontSize: '4rem',
+                                        lineHeight: 1,
+                                        color: '#e74c3c'
+                                    }}>
+                                        {stats.activeEmergencies}
+                                    </Typography>
+                                </Box>
+                            </Box>
                         </CardContent>
                     </Card>
                 </Grid>
+                
                 <Grid item xs={12} sm={6} md={3}>
-                    <Card>
-                        <CardContent>
-                            <Typography color="text.secondary" gutterBottom>Total Nodes</Typography>
-                            <Typography variant="h4" sx={{ fontWeight: 'bold' }}>
-                                {stats.totalNodes}
-                            </Typography>
+                    <Card sx={{ borderRadius: 3, width: '100%' }}>
+                        <CardContent sx={{ p: 4 }}>
+                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 3 }}>
+                                <Avatar sx={{ bgcolor: '#1976d2', width: 80, height: 80 }}>
+                                    <WifiIcon sx={{ fontSize: 40 }} />
+                                </Avatar>
+                                <Box>
+                                    <Typography color="text.secondary" variant="h6" sx={{ fontSize: '1.2rem', mb: 1 }}>
+                                        Total Nodes
+                                    </Typography>
+                                    <Typography variant="h1" sx={{ 
+                                        fontWeight: 600, 
+                                        fontSize: '4rem',
+                                        lineHeight: 1,
+                                        color: '#1976d2'
+                                    }}>
+                                        {stats.totalNodes}
+                                    </Typography>
+                                </Box>
+                            </Box>
                         </CardContent>
                     </Card>
                 </Grid>
+
                 <Grid item xs={12} sm={6} md={3}>
-                    <Card sx={{ borderLeft: '4px solid #2ecc71' }}>
-                        <CardContent>
-                            <Typography color="text.secondary" gutterBottom>Online</Typography>
-                            <Typography variant="h4" sx={{ fontWeight: 'bold', color: '#2ecc71' }}>
-                                {stats.onlineNodes}
-                            </Typography>
+                    <Card sx={{ borderRadius: 3, width: '100%' }}>
+                        <CardContent sx={{ p: 4 }}>
+                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 3 }}>
+                                <Avatar sx={{ bgcolor: '#2ecc71', width: 80, height: 80 }}>
+                                    <WifiIcon sx={{ fontSize: 40 }} />
+                                </Avatar>
+                                <Box>
+                                    <Typography color="text.secondary" variant="h6" sx={{ fontSize: '1.2rem', mb: 1 }}>
+                                        Online
+                                    </Typography>
+                                    <Typography variant="h1" sx={{ 
+                                        fontWeight: 600, 
+                                        fontSize: '4rem',
+                                        lineHeight: 1,
+                                        color: '#2ecc71'
+                                    }}>
+                                        {stats.onlineNodes}
+                                    </Typography>
+                                </Box>
+                            </Box>
                         </CardContent>
                     </Card>
                 </Grid>
+
                 <Grid item xs={12} sm={6} md={3}>
-                    <Card sx={{ borderLeft: '4px solid #f39c12' }}>
-                        <CardContent>
-                            <Typography color="text.secondary" gutterBottom>Low Battery</Typography>
-                            <Typography variant="h4" sx={{ fontWeight: 'bold', color: '#f39c12' }}>
-                                {stats.lowBattery}
-                            </Typography>
+                    <Card sx={{ borderRadius: 3, width: '100%' }}>
+                        <CardContent sx={{ p: 4 }}>
+                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 3 }}>
+                                <Avatar sx={{ bgcolor: '#f39c12', width: 80, height: 80 }}>
+                                    <WifiIcon sx={{ fontSize: 40 }} />
+                                </Avatar>
+                                <Box>
+                                    <Typography color="text.secondary" variant="h6" sx={{ fontSize: '1.2rem', mb: 1 }}>
+                                        Low Battery
+                                    </Typography>
+                                    <Typography variant="h1" sx={{ 
+                                        fontWeight: 600, 
+                                        fontSize: '4rem',
+                                        lineHeight: 1,
+                                        color: '#f39c12'
+                                    }}>
+                                        {stats.lowBattery}
+                                    </Typography>
+                                </Box>
+                            </Box>
                         </CardContent>
                     </Card>
                 </Grid>
             </Grid>
 
             {/* Quick Actions */}
-            <Paper sx={{ p: 2, mb: 4, bgcolor: '#f8f9fa' }}>
-                <Typography variant="h6" gutterBottom>Quick Actions</Typography>
-                <Grid container spacing={2}>
+            <Paper sx={{ 
+                p: 4, 
+                mb: 4, 
+                bgcolor: '#f8f9fa',
+                borderRadius: 3,
+                width: '100%'
+            }}>
+                <Typography variant="h4" sx={{ fontWeight: 600, fontSize: '2rem', mb: 3 }}>
+                    Quick Actions
+                </Typography>
+                <Grid container spacing={3}>
                     <Grid item xs={12} sm={4}>
                         <Button 
                             fullWidth 
                             variant="contained" 
                             color="error"
-                            startIcon={<EmergencyIcon />}
+                            startIcon={<EmergencyIcon sx={{ fontSize: 28 }} />}
+                            sx={{ 
+                                py: 2.5,
+                                fontSize: '1.2rem',
+                                borderRadius: 2,
+                            }}
                         >
                             View Emergencies
                         </Button>
@@ -173,7 +251,12 @@ export default function Overview() {
                             fullWidth 
                             variant="contained" 
                             color="warning"
-                            startIcon={<AssignmentIcon />}
+                            startIcon={<AssignmentIcon sx={{ fontSize: 28 }} />}
+                            sx={{ 
+                                py: 2.5,
+                                fontSize: '1.2rem',
+                                borderRadius: 2,
+                            }}
                         >
                             Assign Rescuer
                         </Button>
@@ -182,7 +265,12 @@ export default function Overview() {
                         <Button 
                             fullWidth 
                             variant="outlined"
-                            startIcon={<WifiIcon />}
+                            startIcon={<WifiIcon sx={{ fontSize: 28 }} />}
+                            sx={{ 
+                                py: 2.5,
+                                fontSize: '1.2rem',
+                                borderRadius: 2,
+                            }}
                         >
                             Network Status
                         </Button>
@@ -190,16 +278,25 @@ export default function Overview() {
                 </Grid>
             </Paper>
 
-            {/* Node Map - USING YOUR COMPONENT */}
-            <Card sx={{ mb: 4 }}>
-                <CardContent>
-                    <Typography variant="h6" gutterBottom sx={{ fontWeight: 'bold' }}>
+            {/* Node Map */}
+            <Card sx={{ 
+                mb: 4, 
+                borderRadius: 3,
+                width: '100%'
+            }}>
+                <CardContent sx={{ p: 4 }}>
+                    <Typography variant="h4" sx={{ fontWeight: 600, fontSize: '2rem', mb: 2 }}>
                         Mesh Network Coverage Map
                     </Typography>
-                    <Typography variant="body2" color="text.secondary" paragraph>
+                    <Typography variant="h6" color="text.secondary" paragraph sx={{ fontSize: '1.2rem', mb: 3 }}>
                         Real-time node locations (Sample Data)
                     </Typography>
-                    <Box sx={{ height: 400, bgcolor: '#f5f5f5', borderRadius: 2 }}>
+                    <Box sx={{ 
+                        height: 500, 
+                        bgcolor: '#f5f5f5', 
+                        borderRadius: 2,
+                        overflow: 'hidden'
+                    }}>
                         <NodeMap 
                             nodes={sampleNodes} 
                             showEmergencies={true}
@@ -211,10 +308,14 @@ export default function Overview() {
                 </CardContent>
             </Card>
 
-            {/* Recent Messages - USING YOUR MESSAGES COMPONENT */}
-            <Card>
-                <CardContent>
-                    <Typography variant="h6" gutterBottom sx={{ fontWeight: 'bold' }}>
+            {/* Recent Messages */}
+            <Card sx={{ 
+                borderRadius: 3,
+                width: '100%',
+                mb: 4
+            }}>
+                <CardContent sx={{ p: 4 }}>
+                    <Typography variant="h4" sx={{ fontWeight: 600, fontSize: '2rem', mb: 3 }}>
                         Recent Messages
                     </Typography>
                     <Messages limit={5} showOnlyDistress={false} />
@@ -222,9 +323,19 @@ export default function Overview() {
             </Card>
 
             {/* Sample Data Notice */}
-            <Paper sx={{ p: 2, mt: 3, bgcolor: '#fff3e0' }}>
-                <Typography variant="body2" color="text.secondary" align="center">
-                    ⓘ Using sample data for prototype demonstration
+            <Paper sx={{ 
+                p: 3, 
+                bgcolor: '#fff3e0',
+                borderRadius: 3,
+                width: '100%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 1
+            }}>
+                <InfoIcon sx={{ fontSize: 24, color: 'warning.main' }} />
+                <Typography variant="h6" color="text.secondary" sx={{ fontSize: '1.1rem' }}>
+                    Using sample data for prototype demonstration
                 </Typography>
             </Paper>
         </Box>
